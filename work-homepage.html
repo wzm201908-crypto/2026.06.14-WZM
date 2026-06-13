@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天猫精灵 · 店铺首页改版 · 王志敏</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ════════════════════════════════════════════════════════════
+   PAGE-SPECIFIC — Work Detail
+   ════════════════════════════════════════════════════════════ */
+.cs-hero { width: 100%; height: 420px; object-fit: cover; border-radius: 2px; margin-bottom: 40px; }
+.cs-meta-bar { display: flex; gap: 48px; flex-wrap: wrap; margin-bottom: 48px; }
+.cs-meta-item { min-width: 140px; }
+.cs-meta-label { font-family: var(--font-mono); font-size: 10px; color: var(--text-3); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px; }
+.cs-meta-val { font-size: 15px; font-weight: 600; color: var(--text); }
+.cs-block { margin-bottom: 56px; }
+.cs-block-title { font-size: 20px; font-weight: 700; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.cs-block p { font-size: 15px; color: var(--text-2); line-height: 2; margin-bottom: 14px; }
+.cs-block-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.cs-img-sm { width: 100%; height: 180px; object-fit: cover; border-radius: 2px; }
+.cs-sketch { object-fit: cover; border-radius: 2px; }
+.cs-keywords { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.cs-img-caption { text-align: center; font-size: 12px; color: var(--text-3); margin-top: 8px; margin-bottom: 24px; }
+.data-row { display: flex; gap: 1px; flex-wrap: wrap; margin-top: 24px; background: var(--border); }
+.data-card { flex: 1; min-width: 150px; text-align: center; padding: 32px 24px; background: var(--void-2); }
+.data-card .data-num { font-size: 32px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+.data-card .data-label { font-size: 12px; color: var(--text-2); }
+.ph-img-v5 { background: var(--void-3); border: 1px dashed var(--border-2); display: flex; align-items: center; justify-content: center; color: var(--text-3); font-size: 12px; text-align: center; }
+
+@media (max-width: 768px) {
+  .cs-block-grid { grid-template-columns: 1fr; }
+  .data-row { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════
+     GLOBAL EFFECTS
+     ════════════════════════════════════════════════════════════ -->
+
+<!-- Noise Overlay -->
+<div class="noise"></div>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Constellation Canvas -->
+<canvas id="constellation"></canvas>
+
+<!-- ════════════════════════════════════════════════════════════
+     NAVIGATION
+     ════════════════════════════════════════════════════════════ -->
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">WZM<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">作品</a></li>
+      <li><a href="about.html">关于我</a></li>
+      <li><a href="services.html">服务</a></li>
+      <li><a href="life.html">生活与爱好</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════════════════════════
+     CASE STUDY — 首页设计
+     ════════════════════════════════════════════════════════════ -->
+<div class="page-wrap-v5">
+  <section class="section">
+    <div class="section-inner">
+      <p class="sec-label reveal">Case Study / 首页设计</p>
+      <h1 class="reveal" style="font-size:32px;font-weight:700;margin-bottom:6px;">天猫精灵 · 店铺首页改版</h1>
+      <p class="reveal reveal-d1" style="font-size:15px;color:var(--t2);margin-bottom:28px;">以数据为导向的电商首页策略升级全案</p>
+
+      <div class="cs-meta-bar reveal reveal-d1">
+        <div class="cs-meta-item"><div class="cs-meta-label">品牌</div><div class="cs-meta-val">天猫精灵 · 官方旗舰店</div></div>
+        <div class="cs-meta-item"><div class="cs-meta-label">时间</div><div class="cs-meta-val">2023.03 – 2023.06</div></div>
+        <div class="cs-meta-item"><div class="cs-meta-label">角色</div><div class="cs-meta-val">驻场主设计师</div></div>
+        <div class="cs-meta-item"><div class="cs-meta-label">平台</div><div class="cs-meta-val">天猫旗舰店</div></div>
+      </div>
+
+      <div class="cs-hero ph-img-v5 reveal reveal-d1" style="height:420px;">首页改版主视觉大图</div>
+
+      <!-- Sticky TOC -->
+      <div class="sticky-toc reveal reveal-d1">
+        <div class="toc-inner">
+          <a href="#background">项目背景</a>
+          <a href="#analysis">需求分析</a>
+          <a href="#design">设计思路</a>
+          <a href="#process">执行过程</a>
+          <a href="#result">成果数据</a>
+        </div>
+      </div>
+
+      <div class="cs-block reveal" id="background">
+        <div class="cs-block-title">项目背景</div>
+        <p>天猫精灵官方旗舰店在 2023 年初面临首页点击率低、用户跳出率高的问题。店铺以智能音箱为核心，产品线涵盖家居控制、音频娱乐等多个场景，但首页信息架构未能有效传递产品价值，导致流量浪费。</p>
+        <p>项目目标：在保持品牌调性的前提下，重构首页信息层级，提升首页点击率与后续转化路径的顺畅度。</p>
+      </div>
+
+      <div class="cs-block reveal" id="analysis">
+        <div class="cs-block-title">需求分析</div>
+        <p>通过生意参谋与热力图分析，发现三个核心问题：首屏 Banner 与下方模块的关联性弱，用户向下滚动意愿低；产品场景化表达不足，用户难以快速理解「智能音箱能做什么」；促销信息分散，缺乏统一的视觉节奏。</p>
+        <div class="cs-block-grid" style="margin-top:16px;">
+          <div class="ph-img-v5 cs-img-sm">旧版首页热力图</div>
+          <div class="ph-img-v5 cs-img-sm" style="background:#c8c8c8;">旧版首页截图</div>
+        </div>
+        <p class="cs-img-caption">旧版首页信息层级混乱，用户停留集中在首屏，向下滚动率低</p>
+      </div>
+
+      <div class="cs-block reveal" id="design">
+        <div class="cs-block-title">设计思路</div>
+        <p>核心策略是「向简出发，让暖触达」——减少信息噪音，用场景化视觉传递产品的温度与智能感。针对新客与老客的不同需求，设计了差异化的首屏呈现逻辑。</p>
+        <div class="cs-keywords">
+          <span class="tag">向简出发</span>
+          <span class="tag">场景化表达</span>
+          <span class="tag">差异化首屏</span>
+          <span class="tag">色彩体系重构</span>
+        </div>
+        <div class="ph-img-v5 cs-img-md" style="margin-top:20px;">设计策略脑图</div>
+        <p class="cs-img-caption">首页信息架构重构：新客认知 → 场景体验 → 产品转化</p>
+      </div>
+
+      <div class="cs-block reveal" id="process">
+        <div class="cs-block-title">执行过程</div>
+        <p>重构信息架构，明确首屏 → 场景区 → 产品区 → 互动区的递进关系。基于用户画像调整模块优先级，新客与老客看到不同的首屏重点。使用 C4D 搭建家庭场景图，配合 ComfyUI 快速生成多版本氛围稿，最终通过 A/B 测试验证方案。</p>
+        <div class="cs-block-grid">
+          <div><div class="ph-img-v5 cs-img-sm">信息架构</div><p style="font-size:12px;color:var(--t3);margin-top:4px;">首页信息架构重构</p></div>
+          <div><div class="ph-img-v5 cs-img-sm" style="background:#c8c8c8;">场景渲染</div><p style="font-size:12px;color:var(--t3);margin-top:4px;">C4D 场景渲染图</p></div>
+          <div><div class="ph-img-v5 cs-img-sm" style="background:#e0e0e0;">A/B测试</div><p style="font-size:12px;color:var(--t3);margin-top:4px;">多版本 A/B 测试</p></div>
+          <div><div class="ph-img-v5 cs-img-sm">新版首页</div><p style="font-size:12px;color:var(--t3);margin-top:4px;">改版后首页效果</p></div>
+        </div>
+      </div>
+
+      <div class="cs-block reveal" id="result">
+        <div class="cs-block-title">成果数据</div>
+        <p>改版上线后，首页点击率提升 23%，支付转化率提升 15%。场景化主图的 CTR 达到 3.93%，远高于纯产品白底图的 1.5%。验证了「场景化设计」在 3C 电商中的有效性。</p>
+        <div class="data-row">
+          <div class="data-card"><div class="data-num">+ 23%</div><div class="data-label">首页点击率</div></div>
+          <div class="data-card"><div class="data-num">+ 15%</div><div class="data-label">支付转化率</div></div>
+          <div class="data-card"><div class="data-num">3.93%</div><div class="data-label">场景图 CTR</div></div>
+        </div>
+      </div>
+
+      <div class="work-nav reveal">
+        <a href="work-kv.html">← 天猫精灵 · 活动 KV 系列</a>
+        <a href="index.html" class="back-list">← 返回作品列表</a>
+        <a href="work-livestream.html">直播间场景搭建 →</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     FOOTER
+     ════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">© 2025 王志敏 · 电商视觉设计师</div>
+    <div class="footer-right">
+      <a href="https://www.zcool.com.cn/u/16123623">站酷</a>
+      <a href="#">小红书</a>
+      <a href="https://v.douyin.com/vyQ6ehq67aw/">抖音</a>
+      <a href="mailto:1805279661@qq.com">1805279661@qq.com</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════════════════════════
+     JAVASCRIPT
+     ════════════════════════════════════════════════════════════ -->
+<script>
+/* ── Constellation Canvas ── */
+const canvas = document.getElementById('constellation');
+const ctx = canvas.getContext('2d');
+let stars = [];
+const STAR_COUNT = 120;
+const CONNECTION_DIST = 120;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+function initStars() {
+  stars = [];
+  for (let i = 0; i < STAR_COUNT; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.15,
+      vy: (Math.random() - 0.5) * 0.15,
+      size: Math.random() * 1.5 + 0.4,
+      opacity: Math.random() * 0.5 + 0.3,
+      twinkle: Math.random() * Math.PI * 2,
+      twinkleSpeed: Math.random() * 0.012 + 0.004
+    });
+  }
+}
+function drawConstellation() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(star => {
+    star.x += star.vx;
+    star.y += star.vy;
+    star.twinkle += star.twinkleSpeed;
+    if (star.x < 0) star.x = canvas.width;
+    if (star.x > canvas.width) star.x = 0;
+    if (star.y < 0) star.y = canvas.height;
+    if (star.y > canvas.height) star.y = 0;
+    const alpha = star.opacity * (0.5 + 0.5 * Math.sin(star.twinkle));
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+    ctx.fill();
+  });
+  for (let i = 0; i < stars.length; i++) {
+    for (let j = i + 1; j < stars.length; j++) {
+      const dx = stars[i].x - stars[j].x;
+      const dy = stars[i].y - stars[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < CONNECTION_DIST) {
+        const alpha = (1 - dist / CONNECTION_DIST) * 0.08;
+        ctx.beginPath();
+        ctx.moveTo(stars[i].x, stars[i].y);
+        ctx.lineTo(stars[j].x, stars[j].y);
+        ctx.strokeStyle = `rgba(0, 245, 212, ${alpha})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawConstellation);
+}
+resizeCanvas();
+initStars();
+drawConstellation();
+window.addEventListener('resize', () => { resizeCanvas(); initStars(); });
+
+/* ── Custom Cursor ── */
+const cursorDot = document.getElementById('cursorDot');
+const cursorGlow = document.getElementById('cursorGlow');
+let mx = 0, my = 0, cx = 0, cy = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mx = e.clientX; my = e.clientY;
+  cursorDot.style.left = mx + 'px';
+  cursorDot.style.top = my + 'px';
+});
+function animateCursor() {
+  cx += (mx - cx) * 0.08;
+  cy += (my - cy) * 0.08;
+  cursorGlow.style.left = cx + 'px';
+  cursorGlow.style.top = cy + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+document.querySelectorAll('a, .work-item, .btn').forEach(el => {
+  el.addEventListener('mouseenter', () => cursorDot.classList.add('hovering'));
+  el.addEventListener('mouseleave', () => cursorDot.classList.remove('hovering'));
+});
+
+/* ── Scroll Progress + Nav ── */
+const navbar = document.getElementById('navbar');
+const progress = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+  const st = window.scrollY;
+  const dh = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = dh > 0 ? (st / dh * 100) + '%' : '0%';
+  navbar.classList.toggle('scrolled', st > 80);
+});
+
+/* ── Reveal on Scroll ── */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.06, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target.dataset.animated) {
+      entry.target.dataset.animated = 'true';
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.stat-cell').forEach(el => statObserver.observe(el));
+
+/* ── Counter Animation ── */
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target.dataset.animated) {
+      entry.target.dataset.animated = 'true';
+      const target = parseFloat(entry.target.dataset.target);
+      const suffix = entry.target.dataset.suffix || '';
+      const duration = 2200;
+      const startTime = performance.now();
+      function update(now) {
+        const elapsed = now - startTime;
+        const p = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 5);
+        const val = target * eased;
+        entry.target.textContent = (target % 1 === 0 ? Math.floor(val) : val.toFixed(1)) + suffix;
+        if (p < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+</script>
+
+</body>
+</html>

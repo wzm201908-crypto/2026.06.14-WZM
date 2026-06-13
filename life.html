@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生活与爱好 · 王志敏</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ============================================================
+   PAGE-SPECIFIC — Life & Hobbies
+   Inspired by flux.aura.build layout
+   ============================================================ */
+
+/* ── HERO (flux-style split with circular portrait) ── */
+.life-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  margin-bottom: 80px;
+}
+.life-hero-title {
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 24px;
+}
+.life-hero-desc {
+  font-size: 16px;
+  color: var(--text-2);
+  line-height: 1.9;
+  max-width: 440px;
+  margin-bottom: 32px;
+}
+.life-hero-tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.l-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  padding: 6px 16px;
+  border: 1px solid var(--border-2);
+  color: var(--text-2);
+  border-radius: 20px;
+  transition: all 0.3s;
+  cursor: none;
+}
+.l-tag:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+.life-hero-right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Circular portrait — border-radius: 50% */
+.life-hero-right img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow:
+    0 0 100px rgba(0,245,212,0.1),
+    0 0 200px rgba(0,245,212,0.04),
+    0 20px 60px rgba(0,0,0,0.4);
+  transition: transform 0.6s var(--ease-out), box-shadow 0.6s;
+}
+.life-hero-right img:hover {
+  transform: scale(1.02);
+  box-shadow:
+    0 0 140px rgba(0,245,212,0.18),
+    0 0 240px rgba(0,245,212,0.06),
+    0 30px 80px rgba(0,0,0,0.5);
+}
+/* Outer ring decoration */
+.life-hero-right::before {
+  content: '';
+  position: absolute;
+  inset: -30px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  transition: border-color 0.4s;
+}
+.life-hero-right::after {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  border: 1px dashed var(--border);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: ringRotate 30s linear infinite;
+}
+@keyframes ringRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ── META BAR (flux-style glassmorphism module strip) ── */
+.life-meta-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.meta-item {
+  background: rgba(8,8,13,0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: background 0.3s, transform 0.3s;
+  cursor: none;
+}
+.meta-item:hover {
+  background: rgba(15,15,24,0.85);
+  transform: translateY(-2px);
+}
+.m-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+.m-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.m-desc {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* ── ABOUT DAILY (flux-style split with glassmorphism) ── */
+.life-about {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.life-about-img {
+  position: relative;
+}
+.life-about-img::before {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  pointer-events: none;
+  z-index: 0;
+  transition: border-color 0.4s;
+}
+.life-about-img:hover::before {
+  border-color: var(--border-2);
+}
+.life-about-img img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+.life-about-txt .sec-title {
+  margin-bottom: 20px;
+}
+.life-about-txt .sec-desc {
+  margin-bottom: 40px;
+}
+.life-about-btns {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ── HOBBIES (aris-photograph accordion style) ── */
+.hobby-accordion {
+  display: flex;
+  gap: 12px;
+  margin-top: 48px;
+  height: 420px;
+}
+.hobby-panel {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  cursor: none;
+  background: var(--void-2);
+  transition: flex 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              border-color 0.5s ease,
+              box-shadow 0.5s ease;
+}
+.hobby-panel:hover {
+  flex: 3.5;
+  border-color: rgba(0,245,212,0.2);
+  box-shadow: 0 0 40px rgba(0,245,212,0.06);
+}
+.hobby-panel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.7s ease, transform 0.8s var(--ease-out);
+  filter: brightness(0.35);
+}
+.hobby-panel:hover img {
+  filter: brightness(1);
+  transform: scale(1.04);
+}
+/* Side label (vertical text) */
+.hobby-panel-label {
+  position: absolute;
+  left: 20px;
+  bottom: 24px;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(240,240,245,0.5);
+  letter-spacing: 2px;
+  z-index: 2;
+  transition: opacity 0.5s ease, color 0.5s ease;
+  white-space: nowrap;
+}
+.hobby-panel:hover .hobby-panel-label {
+  opacity: 0;
+}
+/* Expanded content overlay */
+.hobby-panel-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 32px;
+  z-index: 2;
+  background: linear-gradient(to top, rgba(3,3,5,0.85) 0%, rgba(3,3,5,0.2) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.5s ease 0.1s;
+}
+.hobby-panel:hover .hobby-panel-content {
+  opacity: 1;
+}
+.hobby-panel-content h4 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.hobby-panel-content .panel-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.hobby-panel-content .panel-desc {
+  font-size: 13px;
+  color: rgba(240,240,245,0.7);
+  line-height: 1.7;
+  max-width: 360px;
+}
+.hobby-panel-content .panel-arrow {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--text-2);
+  transition: border-color 0.4s ease, color 0.4s ease;
+}
+.hobby-panel:hover .hobby-panel-content .panel-arrow {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── QUOTE (flux-style centered block) ── */
+.life-quote {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.life-quote .q-mark {
+  font-size: 80px;
+  color: var(--accent);
+  opacity: 0.15;
+  line-height: 1;
+  margin-bottom: 16px;
+  font-family: var(--font-mono);
+}
+.life-quote blockquote {
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+.life-quote cite {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-3);
+  letter-spacing: 2px;
+  font-style: normal;
+}
+
+/* ── GALLERY (flux Student Showcase scroll cards) ── */
+.gallery-scroll-wrap {
+  margin-top: 48px;
+  overflow: hidden;
+  position: relative;
+}
+.gallery-scroll-wrap::before,
+.gallery-scroll-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 80px;
+  z-index: 2;
+  pointer-events: none;
+}
+.gallery-scroll-wrap::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--void), transparent);
+}
+.gallery-scroll-wrap::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--void), transparent);
+}
+.gallery-scroll-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: galleryScroll 35s linear infinite;
+}
+.gallery-scroll-track:hover {
+  animation-play-state: paused;
+}
+.gallery-scroll-card {
+  width: 320px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--void-2);
+  transition: border-color 0.5s ease, box-shadow 0.5s ease, transform 0.5s ease;
+}
+.gallery-scroll-card:hover {
+  border-color: rgba(0,245,212,0.25);
+  box-shadow: 0 0 40px rgba(0,245,212,0.08), 0 12px 40px rgba(0,0,0,0.3);
+  transform: translateY(-4px);
+}
+.gallery-scroll-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-out);
+}
+.gallery-scroll-card:hover img {
+  transform: scale(1.05);
+}
+.gallery-scroll-info {
+  padding: 18px 22px;
+}
+.gallery-scroll-info h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+.gallery-scroll-info span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-3);
+  letter-spacing: 1px;
+}
+.gallery-hint {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-3);
+  margin-top: 48px;
+}
+@keyframes galleryScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── CTA block (flux-style) ── */
+.cta-block {
+  border-radius: 14px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .life-hero { grid-template-columns: 1fr; gap: 48px; }
+  .life-hero-right img { max-width: 300px; margin: 0 auto; display: block; }
+  .life-hero-right::before { inset: -20px; }
+  .life-hero-right::after { inset: -14px; }
+  .life-meta-bar { grid-template-columns: repeat(2, 1fr); }
+  .life-about { grid-template-columns: 1fr; gap: 48px; }
+  .hobby-accordion { height: 340px; }
+  .hobby-panel-content h4 { font-size: 18px; }
+  .hobby-panel-content { padding: 20px; }
+  .gallery-scroll-card { width: 280px; }
+  .gallery-scroll-card img { height: 190px; }
+}
+@media (max-width: 600px) {
+  .life-meta-bar { grid-template-columns: 1fr; }
+  .life-hero-title { font-size: clamp(36px, 10vw, 56px); }
+  .life-hero-right img { max-width: 240px; }
+  .life-hero-right::before { inset: -14px; }
+  .life-hero-right::after { inset: -8px; }
+  .hobby-accordion {
+    flex-direction: column;
+    height: auto;
+    gap: 8px;
+  }
+  .hobby-panel {
+    height: 200px;
+    flex: none !important;
+  }
+  .hobby-panel:hover {
+    flex: none !important;
+  }
+  .hobby-panel img {
+    filter: brightness(0.5);
+  }
+  .hobby-panel-label {
+    writing-mode: horizontal-tb;
+    transform: none;
+    left: 16px;
+    bottom: 16px;
+  }
+  .gallery-scroll-card { width: 260px; }
+  .gallery-scroll-card img { height: 180px; }
+  .gallery-scroll-wrap::before, .gallery-scroll-wrap::after { width: 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     GLOBAL EFFECTS
+     ============================================================ -->
+
+<!-- Noise Overlay -->
+<div class="noise"></div>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Constellation Canvas -->
+<canvas id="constellation"></canvas>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">WZM<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">作品</a></li>
+      <li><a href="about.html">关于我</a></li>
+      <li><a href="services.html">服务</a></li>
+      <li><a href="life.html" class="active">生活与爱好</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============================================================
+     LIFE & HOBBIES — Flux-inspired Layout
+     ============================================================ -->
+<div class="page-wrap">
+
+  <!-- HERO: flux-style split — circular portrait -->
+  <section class="section" style="padding-top: 160px; padding-bottom: 0;">
+    <div class="section-inner">
+      <p class="sec-label reveal">Life &amp; Design</p>
+
+      <div class="life-hero">
+        <div class="life-hero-left reveal">
+          <h1 class="life-hero-title">生活与爱好</h1>
+          <p class="life-hero-desc">
+            设计之外，我也有自己的生活节奏。这些爱好让我保持对世界的好奇心与持续输出的能量。
+          </p>
+          <div class="life-hero-tags">
+            <span class="l-tag">游泳</span>
+            <span class="l-tag">滑板</span>
+            <span class="l-tag">滑雪</span>
+            <span class="l-tag">音乐</span>
+          </div>
+        </div>
+        <div class="life-hero-right reveal reveal-d1">
+          <img src="images/生活/主视觉.jpg" alt="生活主视觉">
+        </div>
+      </div>
+
+      <!-- Meta bar: flux-style glassmorphism strip -->
+      <div class="life-meta-bar reveal reveal-d2">
+        <div class="meta-item">
+          <span class="m-num">01</span>
+          <span class="m-name">游泳</span>
+          <span class="m-desc">水下冥想</span>
+        </div>
+        <div class="meta-item">
+          <span class="m-num">02</span>
+          <span class="m-name">滑板</span>
+          <span class="m-desc">平衡训练</span>
+        </div>
+        <div class="meta-item">
+          <span class="m-num">03</span>
+          <span class="m-name">滑雪</span>
+          <span class="m-desc">速度敏感</span>
+        </div>
+        <div class="meta-item">
+          <span class="m-num">04</span>
+          <span class="m-name">音乐</span>
+          <span class="m-desc">旋律实验</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT DAILY: flux-style split section -->
+  <section class="section section-alt">
+    <div class="section-inner">
+      <div class="life-about">
+        <div class="life-about-img reveal">
+          <img src="images/生活/爱好/IMG_20260330_212908.jpg" alt="尤克里里">
+        </div>
+        <div class="life-about-txt reveal reveal-d1">
+          <p class="sec-label">About Daily</p>
+          <h2 class="sec-title">关于我的日常</h2>
+          <p class="sec-desc">
+            工作之外，我喜欢滑板、滑雪、游泳，还养了一只叫「莱米」的猫。这些看似与设计无关的日常，恰恰构成了我的设计直觉——猫的慵懒教会我留白的力量，滑雪的速度让我理解视觉节奏，滑板的平衡感训练了我的构图直觉。
+          </p>
+          <div class="life-about-btns">
+            <a href="#hobbies" class="btn btn-fill">探索爱好</a>
+            <a href="#gallery" class="btn btn-ghost">生活画廊</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOBBIES: aris-photograph Installations 2024 style -->
+  <section class="section" id="hobbies">
+    <div class="section-inner">
+      <p class="sec-label reveal">Hobbies</p>
+      <h2 class="sec-title reveal">我的热爱</h2>
+
+      <div class="hobby-accordion reveal reveal-d1">
+        <!-- 01 游泳 -->
+        <div class="hobby-panel">
+          <img src="images/生活/爱好/IMG_20260112_151410.jpg" alt="游泳">
+          <span class="hobby-panel-label">游泳 — Current</span>
+          <div class="hobby-panel-content">
+            <div class="panel-arrow">&#8599;</div>
+            <div class="panel-tag">水下冥想</div>
+            <h4>游泳</h4>
+            <p class="panel-desc">通过重复的划水动作放空大脑，让灵感在水下重组。节奏比速度更重要。</p>
+          </div>
+        </div>
+        <!-- 02 滑板 -->
+        <div class="hobby-panel">
+          <img src="images/生活/爱好/IMG_20250614_150735.jpg" alt="滑板">
+          <span class="hobby-panel-label">滑板 — Oct'24</span>
+          <div class="hobby-panel-content">
+            <div class="panel-arrow">&#8599;</div>
+            <div class="panel-tag">平衡训练</div>
+            <h4>滑板</h4>
+            <p class="panel-desc">在失衡中寻找平衡。每一次起跳、落地，都是构图与节奏的设计练习。</p>
+          </div>
+        </div>
+        <!-- 03 滑雪 -->
+        <div class="hobby-panel">
+          <img src="images/生活/爱好/IMG_20251117_194658.jpg" alt="滑雪">
+          <span class="hobby-panel-label">滑雪 — Dec'24</span>
+          <div class="hobby-panel-content">
+            <div class="panel-arrow">&#8599;</div>
+            <div class="panel-tag">速度敏感</div>
+            <h4>滑雪</h4>
+            <p class="panel-desc">在雪道上寻找风的线条，就像在 C4D 里雕刻光影。清空大脑，重新校准节奏。</p>
+          </div>
+        </div>
+        <!-- 04 尤克里里 -->
+        <div class="hobby-panel">
+          <img src="images/生活/爱好/IMG_20260330_212908.jpg" alt="尤克里里">
+          <span class="hobby-panel-label">尤克里里 — Ongoing</span>
+          <div class="hobby-panel-content">
+            <div class="panel-arrow">&#8599;</div>
+            <div class="panel-tag">旋律实验</div>
+            <h4>尤克里里</h4>
+            <p class="panel-desc">音乐的和声结构与视觉的层次排版，本质上都是在寻找最舒适的节奏关系。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE: flux-style centered block -->
+  <section class="section section-alt">
+    <div class="section-inner">
+      <div class="life-quote reveal">
+        <div class="q-mark">"</div>
+        <blockquote>
+          养了一只叫莱米的猫，它是我的深夜设计搭档。滑板、滑雪和泳池是我清空大脑的方式。设计路上，生活是最好的老师——它教会我留白、节奏与耐心。
+        </blockquote>
+        <cite>— 王志敏</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY: flux Student Showcase scroll cards -->
+  <section class="section" id="gallery">
+    <div class="section-inner">
+      <p class="sec-label reveal">Gallery</p>
+      <h2 class="sec-title reveal">生活碎片</h2>
+
+      <div class="gallery-scroll-wrap reveal reveal-d1">
+        <div class="gallery-scroll-track">
+          <!-- 01 -->
+          <div class="gallery-scroll-card">
+            <img src="images/生活/画廊/IMG_20260201_162538.jpg" alt="午后光影">
+            <div class="gallery-scroll-info">
+              <h4>午后光影</h4>
+              <span>2026.02</span>
+            </div>
+          </div>
+          <!-- 02 -->
+          <div class="gallery-scroll-card">
+            <img src="images/生活/画廊/IMG_20260206_194314.jpg" alt="雪道瞬间">
+            <div class="gallery-scroll-info">
+              <h4>雪道瞬间</h4>
+              <span>2026.02</span>
+            </div>
+          </div>
+          <!-- 03 -->
+          <div class="gallery-scroll-card">
+            <img src="images/生活/画廊/IMG_20260329_183346.jpg" alt="水下冥想">
+            <div class="gallery-scroll-info">
+              <h4>水下冥想</h4>
+              <span>2026.03</span>
+            </div>
+          </div>
+          <!-- 04 -->
+          <div class="gallery-scroll-card">
+            <img src="images/生活/画廊/IMG_20260401_123037.jpg" alt="咖啡探店">
+            <div class="gallery-scroll-info">
+              <h4>咖啡探店</h4>
+              <span>2026.04</span>
+            </div>
+          </div>
+          <!-- 05 -->
+          <div class="gallery-scroll-card">
+            <img src="images/生活/画廊/IMG_20260422_145341.jpg" alt="工作台一角">
+            <div class="gallery-scroll-info">
+              <h4>工作台一角</h4>
+              <span>2026.04</span>
+            </div>
+          </div>
+          <!-- Duplicate for seamless loop -->
+          <div class="gallery-scroll-card">
+            <img src="images/生活/画廊/IMG_20260201_162538.jpg" alt="午后光影">
+            <div class="gallery-scroll-info">
+              <h4>午后光影</h4>
+              <span>2026.02</span>
+            </div>
+          </div>
+          <div class="gallery-scroll-card">
+            <img src="images/生活/画廊/IMG_20260206_194314.jpg" alt="雪道瞬间">
+            <div class="gallery-scroll-info">
+              <h4>雪道瞬间</h4>
+              <span>2026.02</span>
+            </div>
+          </div>
+          <div class="gallery-scroll-card">
+            <img src="images/生活/画廊/IMG_20260329_183346.jpg" alt="水下冥想">
+            <div class="gallery-scroll-info">
+              <h4>水下冥想</h4>
+              <span>2026.03</span>
+            </div>
+          </div>
+          <div class="gallery-scroll-card">
+            <img src="images/生活/画廊/IMG_20260401_123037.jpg" alt="咖啡探店">
+            <div class="gallery-scroll-info">
+              <h4>咖啡探店</h4>
+              <span>2026.04</span>
+            </div>
+          </div>
+          <div class="gallery-scroll-card">
+            <img src="images/生活/画廊/IMG_20260422_145341.jpg" alt="工作台一角">
+            <div class="gallery-scroll-info">
+              <h4>工作台一角</h4>
+              <span>2026.04</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="gallery-hint reveal reveal-d2">更多日常 &rarr; 小红书 / Instagram</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section-alt">
+    <div class="section-inner">
+      <div class="cta-block reveal">
+        <h3>不止是设计师，更是一个有趣的人</h3>
+        <p>如果你也喜欢猫、滑雪或者游泳，我们或许能在合作之外多一个话题。</p>
+        <a href="index.html" class="btn btn-ghost">查看作品</a>
+        <a href="services.html" class="btn btn-fill">合作聊聊</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">&copy; 2025 王志敏 &middot; 电商视觉设计师</div>
+    <div class="footer-right">
+      <a href="https://www.zcool.com.cn/u/16123623">站酷</a>
+      <a href="#">小红书</a>
+      <a href="https://v.douyin.com/vyQ6ehq67aw/">抖音</a>
+      <a href="mailto:1805279661@qq.com">1805279661@qq.com</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ── Constellation Canvas ── */
+const canvas = document.getElementById('constellation');
+const ctx = canvas.getContext('2d');
+let stars = [];
+const STAR_COUNT = 120;
+const CONNECTION_DIST = 120;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+function initStars() {
+  stars = [];
+  for (let i = 0; i < STAR_COUNT; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.15,
+      vy: (Math.random() - 0.5) * 0.15,
+      size: Math.random() * 1.5 + 0.4,
+      opacity: Math.random() * 0.5 + 0.3,
+      twinkle: Math.random() * Math.PI * 2,
+      twinkleSpeed: Math.random() * 0.012 + 0.004
+    });
+  }
+}
+function drawConstellation() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(star => {
+    star.x += star.vx;
+    star.y += star.vy;
+    star.twinkle += star.twinkleSpeed;
+    if (star.x < 0) star.x = canvas.width;
+    if (star.x > canvas.width) star.x = 0;
+    if (star.y < 0) star.y = canvas.height;
+    if (star.y > canvas.height) star.y = 0;
+    const alpha = star.opacity * (0.5 + 0.5 * Math.sin(star.twinkle));
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+    ctx.fill();
+  });
+  for (let i = 0; i < stars.length; i++) {
+    for (let j = i + 1; j < stars.length; j++) {
+      const dx = stars[i].x - stars[j].x;
+      const dy = stars[i].y - stars[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < CONNECTION_DIST) {
+        const alpha = (1 - dist / CONNECTION_DIST) * 0.08;
+        ctx.beginPath();
+        ctx.moveTo(stars[i].x, stars[i].y);
+        ctx.lineTo(stars[j].x, stars[j].y);
+        ctx.strokeStyle = `rgba(0, 245, 212, ${alpha})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawConstellation);
+}
+resizeCanvas();
+initStars();
+drawConstellation();
+window.addEventListener('resize', () => { resizeCanvas(); initStars(); });
+
+/* ── Custom Cursor ── */
+const cursorDot = document.getElementById('cursorDot');
+const cursorGlow = document.getElementById('cursorGlow');
+let mx = 0, my = 0, cx = 0, cy = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mx = e.clientX; my = e.clientY;
+  cursorDot.style.left = mx + 'px';
+  cursorDot.style.top = my + 'px';
+});
+function animateCursor() {
+  cx += (mx - cx) * 0.08;
+  cy += (my - cy) * 0.08;
+  cursorGlow.style.left = cx + 'px';
+  cursorGlow.style.top = cy + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+document.querySelectorAll('a, .hobby-panel, .meta-item, .btn, .gallery-scroll-card').forEach(el => {
+  el.addEventListener('mouseenter', () => cursorDot.classList.add('hovering'));
+  el.addEventListener('mouseleave', () => cursorDot.classList.remove('hovering'));
+});
+
+/* ── Scroll Progress + Nav ── */
+const navbar = document.getElementById('navbar');
+const progress = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+  const st = window.scrollY;
+  const dh = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = dh > 0 ? (st / dh * 100) + '%' : '0%';
+  navbar.classList.toggle('scrolled', st > 80);
+});
+
+/* ── Reveal on Scroll ── */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.06, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+</script>
+
+</body>
+</html>

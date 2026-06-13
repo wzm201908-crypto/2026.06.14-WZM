@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>服务与合作 · 王志敏</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ════════════════════════════════════════════════════════════
+   PAGE-SPECIFIC STYLES — Services
+   ════════════════════════════════════════════════════════════ */
+
+:root {
+  --svc-green: #00f5d4;
+  --svc-brown: #00f5d4;
+  --svc-accent: #00f5d4;
+  --svc-accent-dim: rgba(0,245,212,0.12);
+  --svc-accent-glow: rgba(0,245,212,0.25);
+}
+
+/* ── 服务与合作：The Creative Platform 风格 ── */
+.svc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.svc-card {
+  background: var(--void-2);
+  border: 1px solid var(--border);
+  padding: 40px 32px 36px;
+  position: relative;
+  transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out), border-color 0.45s var(--ease-out);
+}
+
+.svc-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--svc-accent);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,245,212,0.15);
+}
+
+.svc-icon {
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--svc-accent);
+  color: var(--svc-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 20px;
+  border-radius: 2px;
+  transition: all 0.4s var(--ease-out);
+}
+
+.svc-card:hover .svc-icon {
+  background: var(--svc-accent);
+  color: var(--void);
+}
+
+.svc-card h4 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  letter-spacing: 0.01em;
+}
+
+.svc-card p {
+  font-size: 13.5px;
+  color: var(--text-2);
+  line-height: 1.85;
+  margin-bottom: 14px;
+}
+
+.svc-card .card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--svc-accent);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: gap 0.3s var(--ease-out);
+  margin-top: 4px;
+}
+
+.svc-card .card-link:hover { gap: 10px; }
+.svc-card .card-link::after { content: '→'; font-size: 13px; }
+
+/* ── 合作流程（保持） ── */
+.flow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.flow-step {
+  flex: 1;
+  min-width: 100px;
+  text-align: center;
+  border: 1px solid var(--border);
+  padding: 20px 14px;
+  background: var(--void-2);
+  transition: border-color 0.35s var(--ease-out), background 0.35s var(--ease-out);
+}
+
+.flow-step:hover { border-color: var(--svc-accent); background: var(--void-3); }
+
+.flow-num {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--svc-accent);
+  margin-bottom: 4px;
+}
+
+.flow-lab {
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.flow-arr {
+  color: var(--text-3);
+  font-size: 18px;
+}
+
+/* ── 常见问题：The Viewing Room 排版风格 ── */
+.faq-item {
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  overflow: hidden;
+  padding: 28px 0;
+  transition: border-color 0.4s var(--ease-out), background 0.3s var(--ease-out), transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.faq-item:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.faq-item:hover {
+  border-color: var(--svc-accent);
+  background: rgba(0,245,212,0.03);
+  transform: translateX(10px);
+}
+
+.faq-q {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  letter-spacing: 0.02em;
+}
+
+.faq-a {
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.9;
+  max-width: 620px;
+}
+
+/* ── 开始合作：Stay Synchronized 风格 ── */
+.cta-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-glass {
+  background: rgba(8,8,13,0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0,245,212,0.15);
+  border-radius: 2px;
+  padding: 64px 56px;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-glass::before {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(0,245,212,0.06) 0%, transparent 70%);
+  top: -100px;
+  right: -80px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cta-glass::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(139,111,90,0.04) 0%, transparent 70%);
+  bottom: -80px;
+  left: -60px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cta-text {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-text h3 {
+  font-size: clamp(28px, 3.5vw, 40px);
+  font-weight: 700;
+  margin-bottom: 14px;
+  line-height: 1.15;
+}
+
+.cta-text h3 .accent-word {
+  color: var(--svc-accent);
+}
+
+.cta-text > p {
+  font-size: 14.5px;
+  color: var(--text-2);
+  line-height: 1.9;
+  margin-bottom: 0;
+  max-width: 380px;
+}
+
+.cta-action {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 40px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  background: transparent;
+  color: var(--svc-accent);
+  border: 1px solid var(--svc-accent);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.4s var(--ease-out);
+  text-decoration: none;
+}
+
+.cta-btn:hover {
+  background: var(--svc-accent);
+  color: var(--void);
+  box-shadow: 0 0 40px rgba(91,122,91,0.2), 0 0 80px rgba(0,245,212,0.06);
+  transform: translateY(-2px);
+}
+
+.cta-contact {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.qr-block {
+  width: 90px;
+  height: 90px;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+}
+
+.cta-info {
+  font-size: 12.5px;
+  color: var(--text-2);
+  line-height: 2;
+}
+
+.cta-info a {
+  color: var(--svc-accent);
+  transition: color 0.3s;
+}
+
+.cta-info a:hover { color: var(--svc-brown); }
+
+@media (max-width: 768px) {
+  .svc-grid { grid-template-columns: 1fr; }
+  .cta-glass { flex-direction: column; padding: 44px 28px; gap: 36px; text-align: center; }
+  .cta-text > p { max-width: none; }
+  .cta-contact { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- Noise Overlay -->
+<div class="noise"></div>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Constellation Canvas -->
+<canvas id="constellation"></canvas>
+
+<!-- ==================== 导航 ==================== -->
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">WZM<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">作品</a></li>
+      <li><a href="about.html">关于我</a></li>
+      <li><a href="services.html" class="active">服务</a></li>
+      <li><a href="life.html">生活与爱好</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ==================== 服务页 ==================== -->
+<div class="page-wrap">
+
+  <!-- 顶部总述 -->
+  <section class="sec">
+    <div class="ctr">
+      <p class="sec-label">Services</p>
+      <h2 class="sec-title">服务与合作</h2>
+      <p class="sec-desc">支持驻场、远程、项目制多种合作方式。从策略到执行，提供全链路电商视觉解决方案。</p>
+
+      <div class="svc-grid">
+        <div class="svc-card">
+          <div class="svc-icon">&#9672;</div>
+          <h4>店铺首页设计</h4>
+          <p>从用户视角出发，结合品牌调性与转化目标，打造高转化率的电商店铺首页。</p>
+          <div class="tags tag-row"><span class="tag">首页设计</span><span class="tag">转化优化</span></div>
+          <a href="index.html" class="card-link">相关案例</a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">&#9704;</div>
+          <h4>活动 KV 策划</h4>
+          <p>大促活动主视觉策划与执行，包含 KV 模板化体系，实现快速响应与统一品牌调性。</p>
+          <div class="tags tag-row"><span class="tag">活动KV</span><span class="tag">模板化</span></div>
+          <a href="index.html" class="card-link">相关案例</a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">&#9654;</div>
+          <h4>直播间视觉</h4>
+          <p>直播间场景搭建、贴片设计、灯光布局，服务过抖音 600 万粉丝账号的直播视觉。</p>
+          <div class="tags tag-row"><span class="tag">直播间</span><span class="tag">抖音</span></div>
+          <a href="index.html" class="card-link">相关案例</a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">&#11042;</div>
+          <h4>3D 场景搭建</h4>
+          <p>C4D 三维场景搭建与渲染，用于商品主图、详情页及活动页面的高质量视觉呈现。</p>
+          <div class="tags tag-row"><span class="tag">C4D</span><span class="tag">3D渲染</span></div>
+          <a href="index.html" class="card-link">相关案例</a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">&#11041;</div>
+          <h4>AI 设计提效</h4>
+          <p>ComfyUI 工作流搭建，AI 辅助出图方案，实现推广物料快速量产与 CTR 提升。</p>
+          <div class="tags tag-row"><span class="tag">AI增效</span><span class="tag">ComfyUI</span></div>
+          <a href="index.html" class="card-link">相关案例</a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">&#9673;</div>
+          <h4>品牌 VI 提案</h4>
+          <p>品牌视觉识别体系搭建，包括 Logo 设计、色彩规范、图标系统与品牌手册。</p>
+          <div class="tags tag-row"><span class="tag">品牌VI</span><span class="tag">提案</span></div>
+          <a href="index.html" class="card-link">相关案例</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 合作流程 -->
+  <section class="sec sec-alt">
+    <div class="ctr">
+      <p class="sec-label">Workflow</p>
+      <h2 class="sec-title">合作流程</h2>
+      <div class="flow" style="margin-top: 24px;">
+        <div class="flow-step"><div class="flow-num">01</div><div class="flow-lab">需求沟通</div></div>
+        <div class="flow-arr">→</div>
+        <div class="flow-step"><div class="flow-num">02</div><div class="flow-lab">方案报价</div></div>
+        <div class="flow-arr">→</div>
+        <div class="flow-step"><div class="flow-num">03</div><div class="flow-lab">合同签订</div></div>
+        <div class="flow-arr">→</div>
+        <div class="flow-step"><div class="flow-num">04</div><div class="flow-lab">设计执行</div></div>
+        <div class="flow-arr">→</div>
+        <div class="flow-step"><div class="flow-num">05</div><div class="flow-lab">交付验收</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec">
+    <div class="ctr">
+      <p class="sec-label">FAQ</p>
+      <h2 class="sec-title">常见问题</h2>
+      <div style="margin-top: 22px;">
+        <div class="faq-item"><div class="faq-q">Q: 报价范围是？<span class="faq-arrow">+</span></div><div class="faq-a">根据项目复杂度与交付周期评估，请提供需求简介获取报价。</div></div>
+        <div class="faq-item"><div class="faq-q">Q: 交付周期？<span class="faq-arrow">+</span></div><div class="faq-a">常规项目 3–7 个工作日，大促 KV 支持紧急加急。</div></div>
+        <div class="faq-item"><div class="faq-q">Q: 修改次数？<span class="faq-arrow">+</span></div><div class="faq-a">每阶段提供 2 轮免费修改，超出按工时计费。</div></div>
+        <div class="faq-item"><div class="faq-q">Q: 源文件归属？<span class="faq-arrow">+</span></div><div class="faq-a">项目完成后源文件随交付一并移交，归属客户所有。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="sec sec-alt cta-section">
+    <div class="ctr">
+      <div class="cta-glass">
+        <div class="cta-text">
+          <h3>开始<span class="accent-word">合作</span></h3>
+          <p>准备好让你的品牌视觉升级了吗？支持驻场、远程、项目制多种合作方式。</p>
+        </div>
+        <div class="cta-action">
+          <a href="mailto:1805279661@qq.com" class="cta-btn">联系我</a>
+          <div class="cta-contact">
+            <div><img class="qr-block" src="images/二维码.png" alt="微信二维码"><p style="font-size:11px;color:var(--t3);margin-top:6px;text-align:center;">扫码加微信</p></div>
+            <div class="cta-info">
+              <p>邮箱：<a href="mailto:1805279661@qq.com">1805279661@qq.com</a></p>
+              <p>电话：<a href="tel:18487257370">18487257370</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ==================== Footer ==================== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-l">&copy; 2025 王志敏 · 电商设计师</div>
+    <div class="footer-r">
+      <a href="https://www.zcool.com.cn/u/16123623">站酷</a>
+      <a href="#">小红书</a>
+      <a href="https://v.douyin.com/vyQ6ehq67aw/">抖音</a>
+      <a href="mailto:1805279661@qq.com">1805279661@qq.com</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════════════════════════
+     JAVASCRIPT
+     ════════════════════════════════════════════════════════════ -->
+<script>
+/* ── Constellation Canvas ── */
+const canvas = document.getElementById('constellation');
+const ctx = canvas.getContext('2d');
+let stars = [];
+const STAR_COUNT = 120;
+const CONNECTION_DIST = 120;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+function initStars() {
+  stars = [];
+  for (let i = 0; i < STAR_COUNT; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.15,
+      vy: (Math.random() - 0.5) * 0.15,
+      size: Math.random() * 1.5 + 0.4,
+      opacity: Math.random() * 0.5 + 0.3,
+      twinkle: Math.random() * Math.PI * 2,
+      twinkleSpeed: Math.random() * 0.012 + 0.004
+    });
+  }
+}
+function drawConstellation() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(star => {
+    star.x += star.vx;
+    star.y += star.vy;
+    star.twinkle += star.twinkleSpeed;
+    if (star.x < 0) star.x = canvas.width;
+    if (star.x > canvas.width) star.x = 0;
+    if (star.y < 0) star.y = canvas.height;
+    if (star.y > canvas.height) star.y = 0;
+    const alpha = star.opacity * (0.5 + 0.5 * Math.sin(star.twinkle));
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+    ctx.fill();
+  });
+  for (let i = 0; i < stars.length; i++) {
+    for (let j = i + 1; j < stars.length; j++) {
+      const dx = stars[i].x - stars[j].x;
+      const dy = stars[i].y - stars[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < CONNECTION_DIST) {
+        const alpha = (1 - dist / CONNECTION_DIST) * 0.08;
+        ctx.beginPath();
+        ctx.moveTo(stars[i].x, stars[i].y);
+        ctx.lineTo(stars[j].x, stars[j].y);
+        ctx.strokeStyle = `rgba(0, 245, 212, ${alpha})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawConstellation);
+}
+resizeCanvas();
+initStars();
+drawConstellation();
+window.addEventListener('resize', () => { resizeCanvas(); initStars(); });
+
+/* ── Custom Cursor ── */
+const cursorDot = document.getElementById('cursorDot');
+const cursorGlow = document.getElementById('cursorGlow');
+let mx = 0, my = 0, cx = 0, cy = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mx = e.clientX; my = e.clientY;
+  cursorDot.style.left = mx + 'px';
+  cursorDot.style.top = my + 'px';
+});
+function animateCursor() {
+  cx += (mx - cx) * 0.08;
+  cy += (my - cy) * 0.08;
+  cursorGlow.style.left = cx + 'px';
+  cursorGlow.style.top = cy + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+document.querySelectorAll('a, .btn').forEach(el => {
+  el.addEventListener('mouseenter', () => cursorDot.classList.add('hovering'));
+  el.addEventListener('mouseleave', () => cursorDot.classList.remove('hovering'));
+});
+
+/* ── Scroll Progress + Nav ── */
+const navbar = document.getElementById('navbar');
+const progress = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+  const st = window.scrollY;
+  const dh = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = dh > 0 ? (st / dh * 100) + '%' : '0%';
+  navbar.classList.toggle('scrolled', st > 80);
+});
+
+/* ── Reveal on Scroll ── */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.06, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target.dataset.animated) {
+      entry.target.dataset.animated = 'true';
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.stat-cell').forEach(el => statObserver.observe(el));
+
+/* ── Counter Animation ── */
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target.dataset.animated) {
+      entry.target.dataset.animated = 'true';
+      const target = parseFloat(entry.target.dataset.target);
+      const suffix = entry.target.dataset.suffix || '';
+      const duration = 2200;
+      const startTime = performance.now();
+      function update(now) {
+        const elapsed = now - startTime;
+        const p = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 5);
+        const val = target * eased;
+        entry.target.textContent = (target % 1 === 0 ? Math.floor(val) : val.toFixed(1)) + suffix;
+        if (p < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+
+
+
+</script>
+
+</body>
+</html>

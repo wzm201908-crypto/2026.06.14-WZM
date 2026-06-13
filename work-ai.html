@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 工具辅助出图实践 · 王志敏</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.cs-hero { width: 100%; height: 420px; object-fit: cover; border-radius: 2px; margin-bottom: 40px; }
+.cs-meta-bar { display: flex; gap: 48px; flex-wrap: wrap; margin-bottom: 48px; }
+.cs-meta-item { min-width: 140px; }
+.cs-meta-label { font-family: var(--font-mono); font-size: 10px; color: var(--text-3); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px; }
+.cs-meta-val { font-size: 15px; font-weight: 600; }
+.cs-block { margin-bottom: 56px; }
+.cs-block-title { font-size: 20px; font-weight: 700; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.cs-block p { font-size: 15px; color: var(--text-2); line-height: 2; margin-bottom: 14px; }
+.cs-block-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.cs-img-sm { width: 100%; height: 180px; object-fit: cover; border-radius: 2px; }
+.cs-sketch { object-fit: cover; border-radius: 2px; }
+.cs-keywords { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.cs-img-caption { text-align: center; font-size: 12px; color: var(--text-3); margin-top: 8px; margin-bottom: 24px; }
+.data-row { display: flex; gap: 1px; flex-wrap: wrap; margin-top: 24px; background: var(--border); }
+.data-card { flex: 1; min-width: 150px; text-align: center; padding: 32px 24px; background: var(--void-2); }
+.data-card .data-num { font-size: 32px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+.data-card .data-label { font-size: 12px; color: var(--text-2); }
+.ph-img-v5 { background: var(--void-3); border: 1px dashed var(--border-2); display: flex; align-items: center; justify-content: center; color: var(--text-3); font-size: 12px; text-align: center; }
+@media (max-width: 768px) { .cs-block-grid { grid-template-columns: 1fr; } .data-row { flex-direction: column; } }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════
+     GLOBAL EFFECTS
+     ════════════════════════════════════════════════════════════ -->
+
+<!-- Noise Overlay -->
+<div class="noise"></div>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Constellation Canvas -->
+<canvas id="constellation"></canvas>
+
+<!-- ════════════════════════════════════════════════════════════
+     NAVIGATION
+     ════════════════════════════════════════════════════════════ -->
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">WZM<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">作品</a></li>
+      <li><a href="about.html">关于我</a></li>
+      <li><a href="services.html">服务</a></li>
+      <li><a href="life.html">生活与爱好</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-wrap-v5">
+  <section class="section">
+    <div class="section-inner">
+      <p class="sec-label reveal">Case Study / AI 增效</p>
+      <h1 class="reveal" style="font-size:32px;font-weight:700;margin-bottom:6px;">AI 工具辅助出图实践</h1>
+      <p class="reveal reveal-d1" style="font-size:15px;color:var(--t2);margin-bottom:28px;">ComfyUI 工作流搭建与 AI 设计提效落地实践</p>
+
+      <div class="cs-meta-bar reveal reveal-d1">
+        <div class="cs-meta-item"><div class="cs-meta-label">品牌</div><div class="cs-meta-val">天猫精灵 / 内部项目</div></div>
+        <div class="cs-meta-item"><div class="cs-meta-label">时间</div><div class="cs-meta-val">2024 – 2025</div></div>
+        <div class="cs-meta-item"><div class="cs-meta-label">角色</div><div class="cs-meta-val">AI 设计实践者</div></div>
+        <div class="cs-meta-item"><div class="cs-meta-label">工具</div><div class="cs-meta-val">ComfyUI / Stable Diffusion</div></div>
+      </div>
+
+      <div class="cs-hero ph-img-v5 reveal" style="height:420px;">AI 辅助出图工作流展示</div>
+
+      <!-- Sticky TOC -->
+      <div class="sticky-toc reveal reveal-d1">
+        <div class="toc-inner">
+          <a href="#background">项目背景</a>
+          <a href="#analysis">效率瓶颈</a>
+          <a href="#design">解决方案</a>
+          <a href="#process">搭建过程</a>
+          <a href="#result">提效成果</a>
+        </div>
+      </div>
+
+      <div class="cs-block reveal" id="background">
+        <div class="cs-block-title">项目背景</div>
+        <p>2024-2025 年，电商设计领域迎来了 AI 工具的爆发期。面对日益增长的设计需求和有限的工时，我开始系统性地探索 AI 工具在设计流程中的应用，目标是让 AI 成为设计师的「效率放大器」而非替代品。</p>
+        <p>核心诉求是建立一套可复用的 AI 工作流，在不牺牲设计质量的前提下，大幅提升出图效率和测试迭代速度。</p>
+      </div>
+
+      <div class="cs-block reveal reveal-d1" id="analysis">
+        <div class="cs-block-title">效率瓶颈分析</div>
+        <p>传统设计流程中，主图、Banner、场景图等重复性高的视觉物料占据了设计师大量时间。一张高质量的场景图，从找参考、搭场景、渲染到后期，往往需要数小时。而 AI 工具可以在几分钟内生成多个版本，让设计师把更多精力投入到创意和策略层面。</p>
+        <div class="cs-block-grid" style="margin-top:16px;">
+          <div class="ph-img-v5 cs-img-sm">传统流程耗时</div>
+          <div class="ph-img-v5 cs-img-sm" style="background:#c8c8c8;">AI 流程耗时</div>
+        </div>
+        <p class="cs-img-caption">传统流程 vs AI 辅助流程：单张场景图产出时间对比</p>
+      </div>
+
+      <div class="cs-block reveal" id="design">
+        <div class="cs-block-title">解决方案</div>
+        <p>基于 ComfyUI 搭建了一套适用于电商设计的 AI 工作流，涵盖场景生成、风格迁移、批量出图等多个环节。工作流采用模块化设计，不同项目可以灵活替换模型和参数，快速适配不同品牌的视觉需求。</p>
+        <div class="cs-keywords">
+          <span class="tag">ComfyUI</span>
+          <span class="tag">工作流</span>
+          <span class="tag">批量出图</span>
+          <span class="tag">风格迁移</span>
+        </div>
+        <div class="ph-img-v5 cs-img-md" style="margin-top:20px;">ComfyUI 工作流节点图</div>
+        <p class="cs-img-caption">模块化 ComfyUI 工作流：可替换模型、灵活适配不同品牌</p>
+      </div>
+
+      <div class="cs-block reveal reveal-d1" id="process">
+        <div class="cs-block-title">搭建过程</div>
+        <p>第一阶段，调研市面上主流 AI 生图工具，确定 ComfyUI 作为核心平台（因其灵活性和可控性）。第二阶段，针对电商高频场景（家居、3C、生活）训练/收集 LoRA 模型。第三阶段，搭建标准化的工作流模板，覆盖场景生成、产品融合、风格统一等环节。第四阶段，在实际项目中验证并持续优化工作流。</p>
+        <div class="cs-block-grid">
+          <div><div class="ph-img-v5 cs-img-sm">模型库</div><p style="font-size:12px;color:var(--t3);margin-top:4px;">场景 LoRA 模型库</p></div>
+          <div><div class="ph-img-v5 cs-img-sm" style="background:#c8c8c8;">工作流节点</div><p style="font-size:12px;color:var(--t3);margin-top:4px;">标准化工作流节点</p></div>
+          <div><div class="ph-img-v5 cs-img-sm" style="background:#e0e0e0;">批量生成</div><p style="font-size:12px;color:var(--t3);margin-top:4px;">批量出图效果预览</p></div>
+          <div><div class="ph-img-v5 cs-img-sm">成品对比</div><p style="font-size:12px;color:var(--t3);margin-top:4px;">AI 生成 vs 传统设计</p></div>
+        </div>
+      </div>
+
+      <div class="cs-block reveal" id="result">
+        <div class="cs-block-title">提效成果</div>
+        <p>AI 工作流上线后，场景图和氛围稿的产出效率提升数倍。在 A/B 测试中，AI 辅助生成的主图方案也取得了优秀的点击率表现。更重要的是，设计师得以从重复劳动中解放，将精力聚焦于策略和创意。</p>
+        <div class="data-row">
+          <div class="data-card"><div class="data-num">数倍</div><div class="data-label">出图效率提升</div></div>
+          <div class="data-card"><div class="data-num">模块化</div><div class="data-label">工作流可复用</div></div>
+          <div class="data-card"><div class="data-num">验证通过</div><div class="data-label">实际项目落地</div></div>
+        </div>
+      </div>
+
+      <div class="work-nav reveal">
+        <a href="work-vi.html">← 品牌 VI 视觉提案</a>
+        <a href="index.html" class="back-list">← 返回作品列表</a>
+        <a href="work-offline.html">智慧门店 · 线下物料 →</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     FOOTER
+     ════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">© 2025 王志敏 · 电商视觉设计师</div>
+    <div class="footer-right">
+      <a href="https://www.zcool.com.cn/u/16123623">站酷</a>
+      <a href="#">小红书</a>
+      <a href="https://v.douyin.com/vyQ6ehq67aw/">抖音</a>
+      <a href="mailto:1805279661@qq.com">1805279661@qq.com</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════════════════════════
+     JAVASCRIPT
+     ════════════════════════════════════════════════════════════ -->
+<script>
+/* ── Constellation Canvas ── */
+const canvas = document.getElementById('constellation');
+const ctx = canvas.getContext('2d');
+let stars = [];
+const STAR_COUNT = 120;
+const CONNECTION_DIST = 120;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+function initStars() {
+  stars = [];
+  for (let i = 0; i < STAR_COUNT; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.15,
+      vy: (Math.random() - 0.5) * 0.15,
+      size: Math.random() * 1.5 + 0.4,
+      opacity: Math.random() * 0.5 + 0.3,
+      twinkle: Math.random() * Math.PI * 2,
+      twinkleSpeed: Math.random() * 0.012 + 0.004
+    });
+  }
+}
+function drawConstellation() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(star => {
+    star.x += star.vx;
+    star.y += star.vy;
+    star.twinkle += star.twinkleSpeed;
+    if (star.x < 0) star.x = canvas.width;
+    if (star.x > canvas.width) star.x = 0;
+    if (star.y < 0) star.y = canvas.height;
+    if (star.y > canvas.height) star.y = 0;
+    const alpha = star.opacity * (0.5 + 0.5 * Math.sin(star.twinkle));
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+    ctx.fill();
+  });
+  for (let i = 0; i < stars.length; i++) {
+    for (let j = i + 1; j < stars.length; j++) {
+      const dx = stars[i].x - stars[j].x;
+      const dy = stars[i].y - stars[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < CONNECTION_DIST) {
+        const alpha = (1 - dist / CONNECTION_DIST) * 0.08;
+        ctx.beginPath();
+        ctx.moveTo(stars[i].x, stars[i].y);
+        ctx.lineTo(stars[j].x, stars[j].y);
+        ctx.strokeStyle = `rgba(0, 245, 212, ${alpha})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawConstellation);
+}
+resizeCanvas();
+initStars();
+drawConstellation();
+window.addEventListener('resize', () => { resizeCanvas(); initStars(); });
+
+/* ── Custom Cursor ── */
+const cursorDot = document.getElementById('cursorDot');
+const cursorGlow = document.getElementById('cursorGlow');
+let mx = 0, my = 0, cx = 0, cy = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mx = e.clientX; my = e.clientY;
+  cursorDot.style.left = mx + 'px';
+  cursorDot.style.top = my + 'px';
+});
+function animateCursor() {
+  cx += (mx - cx) * 0.08;
+  cy += (my - cy) * 0.08;
+  cursorGlow.style.left = cx + 'px';
+  cursorGlow.style.top = cy + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+document.querySelectorAll('a, .work-item, .btn').forEach(el => {
+  el.addEventListener('mouseenter', () => cursorDot.classList.add('hovering'));
+  el.addEventListener('mouseleave', () => cursorDot.classList.remove('hovering'));
+});
+
+/* ── Scroll Progress + Nav ── */
+const navbar = document.getElementById('navbar');
+const progress = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+  const st = window.scrollY;
+  const dh = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = dh > 0 ? (st / dh * 100) + '%' : '0%';
+  navbar.classList.toggle('scrolled', st > 80);
+});
+
+/* ── Reveal on Scroll ── */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.06, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target.dataset.animated) {
+      entry.target.dataset.animated = 'true';
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.stat-cell').forEach(el => statObserver.observe(el));
+
+/* ── Counter Animation ── */
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target.dataset.animated) {
+      entry.target.dataset.animated = 'true';
+      const target = parseFloat(entry.target.dataset.target);
+      const suffix = entry.target.dataset.suffix || '';
+      const duration = 2200;
+      const startTime = performance.now();
+      function update(now) {
+        const elapsed = now - startTime;
+        const p = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 5);
+        const val = target * eased;
+        entry.target.textContent = (target % 1 === 0 ? Math.floor(val) : val.toFixed(1)) + suffix;
+        if (p < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+</script>
+
+</body>
+</html>

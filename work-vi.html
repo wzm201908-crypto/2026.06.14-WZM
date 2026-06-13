@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>品牌 VI 视觉提案 · 王志敏</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.cs-hero { width: 100%; height: 420px; object-fit: cover; border-radius: 2px; margin-bottom: 40px; }
+.cs-meta-bar { display: flex; gap: 48px; flex-wrap: wrap; margin-bottom: 48px; }
+.cs-meta-item { min-width: 140px; }
+.cs-meta-label { font-family: var(--font-mono); font-size: 10px; color: var(--text-3); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px; }
+.cs-meta-val { font-size: 15px; font-weight: 600; }
+.cs-block { margin-bottom: 56px; }
+.cs-block-title { font-size: 20px; font-weight: 700; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.cs-block p { font-size: 15px; color: var(--text-2); line-height: 2; margin-bottom: 14px; }
+.cs-block-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.cs-img-sm { width: 100%; height: 180px; object-fit: cover; border-radius: 2px; }
+.cs-sketch { object-fit: cover; border-radius: 2px; }
+.cs-keywords { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.cs-img-caption { text-align: center; font-size: 12px; color: var(--text-3); margin-top: 8px; margin-bottom: 24px; }
+.data-row { display: flex; gap: 1px; flex-wrap: wrap; margin-top: 24px; background: var(--border); }
+.data-card { flex: 1; min-width: 150px; text-align: center; padding: 32px 24px; background: var(--void-2); }
+.data-card .data-num { font-size: 32px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+.data-card .data-label { font-size: 12px; color: var(--text-2); }
+.ph-img-v5 { background: var(--void-3); border: 1px dashed var(--border-2); display: flex; align-items: center; justify-content: center; color: var(--text-3); font-size: 12px; text-align: center; }
+@media (max-width: 768px) { .cs-block-grid { grid-template-columns: 1fr; } .data-row { flex-direction: column; } }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════
+     GLOBAL EFFECTS
+     ════════════════════════════════════════════════════════════ -->
+
+<!-- Noise Overlay -->
+<div class="noise"></div>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Constellation Canvas -->
+<canvas id="constellation"></canvas>
+
+<!-- ════════════════════════════════════════════════════════════
+     NAVIGATION
+     ════════════════════════════════════════════════════════════ -->
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">WZM<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">作品</a></li>
+      <li><a href="about.html">关于我</a></li>
+      <li><a href="services.html">服务</a></li>
+      <li><a href="life.html">生活与爱好</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-wrap-v5">
+  <section class="section">
+    <div class="section-inner">
+      <p class="sec-label reveal">Case Study / 品牌 VI</p>
+      <h1 class="reveal" style="font-size:32px;font-weight:700;margin-bottom:6px;">品牌 VI 视觉提案</h1>
+      <p class="reveal reveal-d1" style="font-size:15px;color:var(--t2);margin-bottom:28px;">从 0 到 1 搭建品牌视觉识别体系</p>
+
+      <div class="cs-meta-bar reveal reveal-d1">
+        <div class="cs-meta-item"><div class="cs-meta-label">品牌</div><div class="cs-meta-val">多个品牌客户</div></div>
+        <div class="cs-meta-item"><div class="cs-meta-label">时间</div><div class="cs-meta-val">2019 – 2021</div></div>
+        <div class="cs-meta-item"><div class="cs-meta-label">角色</div><div class="cs-meta-val">品牌设计师</div></div>
+        <div class="cs-meta-item"><div class="cs-meta-label">输出</div><div class="cs-meta-val">VI 手册 / 应用规范</div></div>
+      </div>
+
+      <div class="cs-hero ph-img-v5 reveal" style="height:420px;">品牌 VI 视觉提案主图</div>
+
+      <!-- Sticky TOC -->
+      <div class="sticky-toc reveal reveal-d1">
+        <div class="toc-inner">
+          <a href="#background">项目背景</a>
+          <a href="#analysis">品牌诊断</a>
+          <a href="#design">设计策略</a>
+          <a href="#process">执行过程</a>
+          <a href="#result">成果展示</a>
+        </div>
+      </div>
+
+      <div class="cs-block reveal" id="background">
+        <div class="cs-block-title">项目背景</div>
+        <p>在智南广告和杭州小也工作期间，参与了多个品牌的 VI 视觉识别体系搭建项目。品牌 VI 不仅是 Logo 和色彩，更是一套完整的视觉语言系统，需要在所有触点上保持一致的表达。</p>
+        <p>核心诉求是帮助品牌建立清晰、可识别、可延展的视觉体系，让品牌在任何场景下都能被一眼认出。</p>
+      </div>
+
+      <div class="cs-block reveal reveal-d1" id="analysis">
+        <div class="cs-block-title">品牌诊断</div>
+        <p>每个品牌项目启动前，都会进行系统的品牌诊断：分析品牌定位、目标人群、竞品视觉、现有视觉资产等。诊断结果直接影响后续的设计方向和视觉策略。</p>
+        <div class="cs-block-grid" style="margin-top:16px;">
+          <div class="ph-img-v5 cs-img-sm">竞品分析</div>
+          <div class="ph-img-v5 cs-img-sm" style="background:#c8c8c8;">品牌定位矩阵</div>
+        </div>
+        <p class="cs-img-caption">品牌诊断阶段：竞品视觉分析与品牌定位梳理</p>
+      </div>
+
+      <div class="cs-block reveal" id="design">
+        <div class="cs-block-title">设计策略</div>
+        <p>从品牌核心价值和目标人群出发，推导视觉策略。包括 Logo 设计、标准色体系、辅助图形、字体规范、图像风格等多个维度。确保视觉语言能够准确传达品牌个性，同时在不同媒介上都能良好呈现。</p>
+        <div class="cs-keywords">
+          <span class="tag">Logo 设计</span>
+          <span class="tag">色彩体系</span>
+          <span class="tag">辅助图形</span>
+          <span class="tag">应用规范</span>
+        </div>
+        <div class="ph-img-v5 cs-img-md" style="margin-top:20px;">VI 体系架构图</div>
+        <p class="cs-img-caption">VI 视觉识别体系：从核心到应用的完整架构</p>
+      </div>
+
+      <div class="cs-block reveal reveal-d1" id="process">
+        <div class="cs-block-title">执行过程</div>
+        <p>第一阶段，品牌调研与诊断，明确设计方向。第二阶段，概念设计，产出 2-3 套 Logo 方案及初步视觉方向。第三阶段，方案深化，确定最终方向后完善所有 VI 组件。第四阶段，应用示例设计，展示 VI 在实际场景中的应用效果。第五阶段，编制 VI 手册，形成可交付的规范文档。</p>
+        <div class="cs-block-grid">
+          <div><div class="ph-img-v5 cs-img-sm">Logo 方案</div><p style="font-size:12px;color:var(--t3);margin-top:4px;">多版本 Logo 提案</p></div>
+          <div><div class="ph-img-v5 cs-img-sm" style="background:#c8c8c8;">色彩规范</div><p style="font-size:12px;color:var(--t3);margin-top:4px;">标准色与辅助色规范</p></div>
+          <div><div class="ph-img-v5 cs-img-sm" style="background:#e0e0e0;">应用示例</div><p style="font-size:12px;color:var(--t3);margin-top:4px;">VI 实际应用场景</p></div>
+          <div><div class="ph-img-v5 cs-img-sm">VI 手册</div><p style="font-size:12px;color:var(--t3);margin-top:4px;">品牌 VI 规范手册</p></div>
+        </div>
+      </div>
+
+      <div class="cs-block reveal" id="result">
+        <div class="cs-block-title">成果展示</div>
+        <p>累计完成多个品牌的 VI 视觉识别体系搭建，涵盖快消、家居、科技等多个领域。沉淀了从调研、概念、深化到交付的完整 VI 设计流程，形成了可复制的方法论。</p>
+        <div class="data-row">
+          <div class="data-card"><div class="data-num">多个</div><div class="data-label">品牌 VI 项目</div></div>
+          <div class="data-card"><div class="data-num">完整</div><div class="data-label">交付流程沉淀</div></div>
+          <div class="data-card"><div class="data-num">跨领域</div><div class="data-label">行业经验覆盖</div></div>
+        </div>
+      </div>
+
+      <div class="work-nav reveal">
+        <a href="work-abtest.html">← 商品主图 · A/B 测试优化</a>
+        <a href="index.html" class="back-list">← 返回作品列表</a>
+        <a href="work-ai.html">AI 工具辅助出图实践 →</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     FOOTER
+     ════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">© 2025 王志敏 · 电商视觉设计师</div>
+    <div class="footer-right">
+      <a href="https://www.zcool.com.cn/u/16123623">站酷</a>
+      <a href="#">小红书</a>
+      <a href="https://v.douyin.com/vyQ6ehq67aw/">抖音</a>
+      <a href="mailto:1805279661@qq.com">1805279661@qq.com</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════════════════════════
+     JAVASCRIPT
+     ════════════════════════════════════════════════════════════ -->
+<script>
+/* ── Constellation Canvas ── */
+const canvas = document.getElementById('constellation');
+const ctx = canvas.getContext('2d');
+let stars = [];
+const STAR_COUNT = 120;
+const CONNECTION_DIST = 120;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+function initStars() {
+  stars = [];
+  for (let i = 0; i < STAR_COUNT; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.15,
+      vy: (Math.random() - 0.5) * 0.15,
+      size: Math.random() * 1.5 + 0.4,
+      opacity: Math.random() * 0.5 + 0.3,
+      twinkle: Math.random() * Math.PI * 2,
+      twinkleSpeed: Math.random() * 0.012 + 0.004
+    });
+  }
+}
+function drawConstellation() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(star => {
+    star.x += star.vx;
+    star.y += star.vy;
+    star.twinkle += star.twinkleSpeed;
+    if (star.x < 0) star.x = canvas.width;
+    if (star.x > canvas.width) star.x = 0;
+    if (star.y < 0) star.y = canvas.height;
+    if (star.y > canvas.height) star.y = 0;
+    const alpha = star.opacity * (0.5 + 0.5 * Math.sin(star.twinkle));
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+    ctx.fill();
+  });
+  for (let i = 0; i < stars.length; i++) {
+    for (let j = i + 1; j < stars.length; j++) {
+      const dx = stars[i].x - stars[j].x;
+      const dy = stars[i].y - stars[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < CONNECTION_DIST) {
+        const alpha = (1 - dist / CONNECTION_DIST) * 0.08;
+        ctx.beginPath();
+        ctx.moveTo(stars[i].x, stars[i].y);
+        ctx.lineTo(stars[j].x, stars[j].y);
+        ctx.strokeStyle = `rgba(0, 245, 212, ${alpha})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawConstellation);
+}
+resizeCanvas();
+initStars();
+drawConstellation();
+window.addEventListener('resize', () => { resizeCanvas(); initStars(); });
+
+/* ── Custom Cursor ── */
+const cursorDot = document.getElementById('cursorDot');
+const cursorGlow = document.getElementById('cursorGlow');
+let mx = 0, my = 0, cx = 0, cy = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mx = e.clientX; my = e.clientY;
+  cursorDot.style.left = mx + 'px';
+  cursorDot.style.top = my + 'px';
+});
+function animateCursor() {
+  cx += (mx - cx) * 0.08;
+  cy += (my - cy) * 0.08;
+  cursorGlow.style.left = cx + 'px';
+  cursorGlow.style.top = cy + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+document.querySelectorAll('a, .work-item, .btn').forEach(el => {
+  el.addEventListener('mouseenter', () => cursorDot.classList.add('hovering'));
+  el.addEventListener('mouseleave', () => cursorDot.classList.remove('hovering'));
+});
+
+/* ── Scroll Progress + Nav ── */
+const navbar = document.getElementById('navbar');
+const progress = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+  const st = window.scrollY;
+  const dh = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = dh > 0 ? (st / dh * 100) + '%' : '0%';
+  navbar.classList.toggle('scrolled', st > 80);
+});
+
+/* ── Reveal on Scroll ── */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.06, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target.dataset.animated) {
+      entry.target.dataset.animated = 'true';
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.stat-cell').forEach(el => statObserver.observe(el));
+
+/* ── Counter Animation ── */
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target.dataset.animated) {
+      entry.target.dataset.animated = 'true';
+      const target = parseFloat(entry.target.dataset.target);
+      const suffix = entry.target.dataset.suffix || '';
+      const duration = 2200;
+      const startTime = performance.now();
+      function update(now) {
+        const elapsed = now - startTime;
+        const p = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 5);
+        const val = target * eased;
+        entry.target.textContent = (target % 1 === 0 ? Math.floor(val) : val.toFixed(1)) + suffix;
+        if (p < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天猫精灵 · 活动 KV 系列 · 王志敏</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ════════════════════════════════════════════════════════════
+   PAGE-SPECIFIC — Work Detail
+   ════════════════════════════════════════════════════════════ */
+.cs-hero { width: 100%; height: 420px; object-fit: cover; border-radius: 2px; margin-bottom: 40px; }
+.cs-meta-bar { display: flex; gap: 48px; flex-wrap: wrap; margin-bottom: 48px; }
+.cs-meta-item { min-width: 140px; }
+.cs-meta-label { font-family: var(--font-mono); font-size: 10px; color: var(--text-3); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px; }
+.cs-meta-val { font-size: 15px; font-weight: 600; color: var(--text); }
+.cs-block { margin-bottom: 56px; }
+.cs-block-title { font-size: 20px; font-weight: 700; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.cs-block p { font-size: 15px; color: var(--text-2); line-height: 2; margin-bottom: 14px; }
+.cs-block-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.cs-img-sm { width: 100%; height: 180px; object-fit: cover; border-radius: 2px; }
+.cs-sketch { object-fit: cover; border-radius: 2px; }
+.cs-keywords { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.cs-img-caption { text-align: center; font-size: 12px; color: var(--text-3); margin-top: 8px; margin-bottom: 24px; }
+.data-row { display: flex; gap: 1px; flex-wrap: wrap; margin-top: 24px; background: var(--border); }
+.data-card { flex: 1; min-width: 150px; text-align: center; padding: 32px 24px; background: var(--void-2); }
+.data-card .data-num { font-size: 32px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+.data-card .data-label { font-size: 12px; color: var(--text-2); }
+.ph-img-v5 { background: var(--void-3); border: 1px dashed var(--border-2); display: flex; align-items: center; justify-content: center; color: var(--text-3); font-size: 12px; text-align: center; }
+
+@media (max-width: 768px) {
+  .cs-block-grid { grid-template-columns: 1fr; }
+  .data-row { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════
+     GLOBAL EFFECTS
+     ════════════════════════════════════════════════════════════ -->
+
+<!-- Noise Overlay -->
+<div class="noise"></div>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Constellation Canvas -->
+<canvas id="constellation"></canvas>
+
+<!-- ════════════════════════════════════════════════════════════
+     NAVIGATION
+     ════════════════════════════════════════════════════════════ -->
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">WZM<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">作品</a></li>
+      <li><a href="about.html">关于我</a></li>
+      <li><a href="services.html">服务</a></li>
+      <li><a href="life.html">生活与爱好</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════════════════════════
+     CASE STUDY — 活动 KV
+     ════════════════════════════════════════════════════════════ -->
+<div class="page-wrap-v5">
+  <section class="section">
+    <div class="section-inner">
+      <p class="sec-label reveal">Case Study / 活动 KV</p>
+      <h1 class="reveal" style="font-size:32px;font-weight:700;margin-bottom:6px;">天猫精灵 · 活动 KV 系列</h1>
+      <p class="reveal reveal-d1" style="font-size:15px;color:var(--t2);margin-bottom:28px;">大促活动主视觉策划与 KV 模板化体系搭建</p>
+
+      <div class="cs-meta-bar reveal reveal-d1">
+        <div class="cs-meta-item"><div class="cs-meta-label">品牌</div><div class="cs-meta-val">天猫精灵</div></div>
+        <div class="cs-meta-item"><div class="cs-meta-label">时间</div><div class="cs-meta-val">2022 – 2024</div></div>
+        <div class="cs-meta-item"><div class="cs-meta-label">角色</div><div class="cs-meta-val">主设计师</div></div>
+        <div class="cs-meta-item"><div class="cs-meta-label">平台</div><div class="cs-meta-val">天猫 / 京东 / 抖音</div></div>
+      </div>
+
+      <div class="cs-hero ph-img-v5 reveal reveal-d1" style="height:420px;">活动 KV 系列主视觉大图</div>
+
+      <!-- Sticky TOC -->
+      <div class="sticky-toc reveal reveal-d1">
+        <div class="toc-inner">
+          <a href="#background">项目背景</a>
+          <a href="#analysis">需求分析</a>
+          <a href="#design">设计思路</a>
+          <a href="#process">执行过程</a>
+          <a href="#result">成果展示</a>
+        </div>
+      </div>
+
+      <div class="cs-block reveal" id="background">
+        <div class="cs-block-title">项目背景</div>
+        <p>天猫精灵作为头部智能家居品牌，全年大促活动密集——618、双11、双12、年货节等节点都需要高质量的活动主视觉。年均交付活动五十余场，传统模式下每次 KV 都需要从 0 开始创意和制作，周期长、效率低。</p>
+        <p>核心诉求是在保持品牌调性一致的前提下，建立一套可复用、可快速迭代的 KV 模板体系，让活动视觉的响应速度跟上运营节奏。</p>
+      </div>
+
+      <div class="cs-block reveal" id="analysis">
+        <div class="cs-block-title">需求分析</div>
+        <p>通过对过往活动 KV 的复盘，发现三个核心问题：一是不同活动之间的视觉风格差异大，品牌辨识度弱；二是制作流程重复性高，设计师大量时间在「重复造轮子」；三是紧急需求响应慢，临时加推活动往往来不及出高质量视觉。</p>
+        <div class="cs-block-grid" style="margin-top:16px;">
+          <div class="ph-img-v5 cs-img-sm">旧版 KV 风格 A</div>
+          <div class="ph-img-v5 cs-img-sm" style="background:#c8c8c8;">旧版 KV 风格 B</div>
+        </div>
+        <p class="cs-img-caption">过往活动 KV 风格不统一，品牌视觉记忆点弱</p>
+      </div>
+
+      <div class="cs-block reveal" id="design">
+        <div class="cs-block-title">设计思路</div>
+        <p>核心策略是「模板化 + 场景库 + 规范手册」三位一体：先提炼品牌核心视觉元素（色彩体系、字体层级、图形语言），再搭建可替换的场景模板框架，最后形成一份完整的 KV 制作规范手册，让任何人都能按图索骥快速产出符合品牌调性的主视觉。</p>
+        <div class="cs-keywords">
+          <span class="tag">模板化</span>
+          <span class="tag">品牌一致性</span>
+          <span class="tag">场景库</span>
+          <span class="tag">规范手册</span>
+        </div>
+        <div class="ph-img-v5 cs-img-md" style="margin-top:20px;">KV 模板框架示意</div>
+        <p class="cs-img-caption">模块化 KV 框架：背景层 + 产品层 + 文案层 + 氛围层</p>
+      </div>
+
+      <div class="cs-block reveal" id="process">
+        <div class="cs-block-title">执行过程</div>
+        <p>第一阶段，梳理天猫精灵品牌的核心视觉资产——主色（暖橙+科技蓝）、辅助图形（声波、光环）、字体层级规范。第二阶段，按活动类型搭建模板框架：大促型、新品发布型、节日型、日常促销型。第三阶段，建立场景素材库，涵盖智能家居、客厅、卧室等高频场景。</p>
+        <div class="cs-block-grid">
+          <div><div class="ph-img-v5 cs-img-sm">模板框架</div><p style="font-size:12px;color:var(--t3);margin-top:4px;">四种类型的 KV 模板框架</p></div>
+          <div><div class="ph-img-v5 cs-img-sm" style="background:#c8c8c8;">场景素材库</div><p style="font-size:12px;color:var(--t3);margin-top:4px;">场景素材库分类管理</p></div>
+          <div><div class="ph-img-v5 cs-img-sm" style="background:#e0e0e0;">规范手册</div><p style="font-size:12px;color:var(--t3);margin-top:4px;">KV 制作规范手册</p></div>
+          <div><div class="ph-img-v5 cs-img-sm">成品展示</div><p style="font-size:12px;color:var(--t3);margin-top:4px;">多平台活动 KV 成品</p></div>
+        </div>
+      </div>
+
+      <div class="cs-block reveal" id="result">
+        <div class="cs-block-title">成果展示</div>
+        <p>KV 模板体系搭建完成后，新品 KV 制作周期从 24–32 小时压缩至数小时。年均五十余场活动的视觉交付全部按时完成，品牌视觉一致性显著提升，跨平台（天猫/京东/抖音）的视觉呈现也实现了统一标准。</p>
+        <div class="data-row">
+          <div class="data-card"><div class="data-num">50+</div><div class="data-label">年均活动交付</div></div>
+          <div class="data-card"><div class="data-num">数小时</div><div class="data-label">单张 KV 制作周期</div></div>
+          <div class="data-card"><div class="data-num">3大</div><div class="data-label">平台视觉统一</div></div>
+        </div>
+      </div>
+
+      <div class="work-nav reveal">
+        <span></span>
+        <a href="index.html" class="back-list">← 返回作品列表</a>
+        <a href="work-homepage.html">天猫精灵 · 店铺首页改版 →</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     FOOTER
+     ════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">© 2025 王志敏 · 电商视觉设计师</div>
+    <div class="footer-right">
+      <a href="https://www.zcool.com.cn/u/16123623">站酷</a>
+      <a href="#">小红书</a>
+      <a href="https://v.douyin.com/vyQ6ehq67aw/">抖音</a>
+      <a href="mailto:1805279661@qq.com">1805279661@qq.com</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════════════════════════
+     JAVASCRIPT
+     ════════════════════════════════════════════════════════════ -->
+<script>
+/* ── Constellation Canvas ── */
+const canvas = document.getElementById('constellation');
+const ctx = canvas.getContext('2d');
+let stars = [];
+const STAR_COUNT = 120;
+const CONNECTION_DIST = 120;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+function initStars() {
+  stars = [];
+  for (let i = 0; i < STAR_COUNT; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.15,
+      vy: (Math.random() - 0.5) * 0.15,
+      size: Math.random() * 1.5 + 0.4,
+      opacity: Math.random() * 0.5 + 0.3,
+      twinkle: Math.random() * Math.PI * 2,
+      twinkleSpeed: Math.random() * 0.012 + 0.004
+    });
+  }
+}
+function drawConstellation() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(star => {
+    star.x += star.vx;
+    star.y += star.vy;
+    star.twinkle += star.twinkleSpeed;
+    if (star.x < 0) star.x = canvas.width;
+    if (star.x > canvas.width) star.x = 0;
+    if (star.y < 0) star.y = canvas.height;
+    if (star.y > canvas.height) star.y = 0;
+    const alpha = star.opacity * (0.5 + 0.5 * Math.sin(star.twinkle));
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+    ctx.fill();
+  });
+  for (let i = 0; i < stars.length; i++) {
+    for (let j = i + 1; j < stars.length; j++) {
+      const dx = stars[i].x - stars[j].x;
+      const dy = stars[i].y - stars[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < CONNECTION_DIST) {
+        const alpha = (1 - dist / CONNECTION_DIST) * 0.08;
+        ctx.beginPath();
+        ctx.moveTo(stars[i].x, stars[i].y);
+        ctx.lineTo(stars[j].x, stars[j].y);
+        ctx.strokeStyle = `rgba(0, 245, 212, ${alpha})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawConstellation);
+}
+resizeCanvas();
+initStars();
+drawConstellation();
+window.addEventListener('resize', () => { resizeCanvas(); initStars(); });
+
+/* ── Custom Cursor ── */
+const cursorDot = document.getElementById('cursorDot');
+const cursorGlow = document.getElementById('cursorGlow');
+let mx = 0, my = 0, cx = 0, cy = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mx = e.clientX; my = e.clientY;
+  cursorDot.style.left = mx + 'px';
+  cursorDot.style.top = my + 'px';
+});
+function animateCursor() {
+  cx += (mx - cx) * 0.08;
+  cy += (my - cy) * 0.08;
+  cursorGlow.style.left = cx + 'px';
+  cursorGlow.style.top = cy + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+document.querySelectorAll('a, .work-item, .btn').forEach(el => {
+  el.addEventListener('mouseenter', () => cursorDot.classList.add('hovering'));
+  el.addEventListener('mouseleave', () => cursorDot.classList.remove('hovering'));
+});
+
+/* ── Scroll Progress + Nav ── */
+const navbar = document.getElementById('navbar');
+const progress = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+  const st = window.scrollY;
+  const dh = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = dh > 0 ? (st / dh * 100) + '%' : '0%';
+  navbar.classList.toggle('scrolled', st > 80);
+});
+
+/* ── Reveal on Scroll ── */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.06, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target.dataset.animated) {
+      entry.target.dataset.animated = 'true';
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.stat-cell').forEach(el => statObserver.observe(el));
+
+/* ── Counter Animation ── */
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target.dataset.animated) {
+      entry.target.dataset.animated = 'true';
+      const target = parseFloat(entry.target.dataset.target);
+      const suffix = entry.target.dataset.suffix || '';
+      const duration = 2200;
+      const startTime = performance.now();
+      function update(now) {
+        const elapsed = now - startTime;
+        const p = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 5);
+        const val = target * eased;
+        entry.target.textContent = (target % 1 === 0 ? Math.floor(val) : val.toFixed(1)) + suffix;
+        if (p < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+</script>
+
+</body>
+</html>
